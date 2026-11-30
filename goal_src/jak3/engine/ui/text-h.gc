@@ -1774,6 +1774,7 @@
   (progress-missions-city-jetboard-bbush #x243f)
   (progress-missions-desert-bbush-destroy-interceptors #x2440)
   (progress-missions-side-missions #x2450)
+  (progress-menu-temple #x2451)
 
   ;; mod text
   (pad-triangle #x2000)
@@ -1848,5 +1849,5 @@
 ;; One of the reasons we didn't do this is because it makes it obvious which strings are remaining,
 ;; but there are better ways to keep track or check if strings are missing.
 (#when PC_PORT
-  (kheap-alloc (define *fallback-text-heap* (new 'global 'kheap)) (* 80 1024))
+    (kheap-alloc (define *fallback-text-heap* (new 'global 'kheap)) (* 128 1024))
   (define *fallback-text* (the game-text-info #f)))

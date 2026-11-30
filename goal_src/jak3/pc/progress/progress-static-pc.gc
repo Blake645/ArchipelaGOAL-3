@@ -612,6 +612,7 @@ This gives us more freedom to write code how we want.
       :name (text-id progress-go-home)
       :items (new 'static 'boxed-array :type text-id
                   (text-id progress-menu-spargus)
+                  (text-id progress-menu-temple)
                   (text-id progress-menu-hip-hog)
                   (text-id progress-menu-power)
                   (text-id progress-menu-metal-head-city)
@@ -628,23 +629,26 @@ This gives us more freedom to write code how we want.
               (get-continue-by-name *game-info* "ctyport-hiphog"))
           1)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "ctyinda-vinroom"))
+              (get-continue-by-name *game-info* "templex-ravine-exit"))
           2)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "mhcitya-near-ctyport"))
+              (get-continue-by-name *game-info* "ctyinda-vinroom"))
           3)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "ctyindb-start"))
+              (get-continue-by-name *game-info* "mhcitya-near-ctyport"))
           4)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "onintent-start"))
+              (get-continue-by-name *game-info* "ctyindb-start"))
           5)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "ctyslumc-freehq"))
+              (get-continue-by-name *game-info* "onintent-start"))
           6)
           ((= (-> *game-info* current-continue)
-              (get-continue-by-name *game-info* "ctygenb-start"))
+              (get-continue-by-name *game-info* "ctyslumc-freehq"))
           7)
+          ((= (-> *game-info* current-continue)
+              (get-continue-by-name *game-info* "ctygenb-start"))
+          8)
           (else
           0)))
       :on-confirm (lambda ((index int) (the-progress progress))
@@ -657,6 +661,15 @@ This gives us more freedom to write code how we want.
             "wasdoors-city"
             (the-as resetter-spec #f)))
           ((1)
+          (if (ap-route-spargus-to-monk-temple?)
+            (begin
+              (set! (-> *game-info* current-continue)
+                (get-continue-by-name *game-info* "templex-ravine-exit"))
+              (initialize! *game-info* 'die
+                (the-as game-save #f)
+                "templex-ravine-exit"
+                (the-as resetter-spec #f)))))
+          ((2)
           (if (ap-route-spargus-to-port?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -665,7 +678,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "ctyport-hiphog"
                 (the-as resetter-spec #f)))))
-          ((2)
+          ((3)
           (if (ap-route-port-to-inda?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -674,7 +687,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "ctyinda-vinroom"
                 (the-as resetter-spec #f)))))
-          ((3)
+          ((4)
           (if (ap-route-port-to-metal-head-section?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -683,7 +696,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "mhcitya-near-ctyport"
                 (the-as resetter-spec #f)))))
-          ((4)
+          ((5)
           (if (ap-route-port-to-indb?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -692,7 +705,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "ctyindb-start"
                 (the-as resetter-spec #f)))))
-          ((5)
+          ((6)
           (if (ap-route-port-to-hq?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -701,7 +714,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "onintent-start"
                 (the-as resetter-spec #f)))))
-          ((6)
+          ((7)
           (if (ap-route-port-to-hq?)
             (begin
               (set! (-> *game-info* current-continue)
@@ -710,7 +723,7 @@ This gives us more freedom to write code how we want.
                 (the-as game-save #f)
                 "ctyslumc-freehq"
                 (the-as resetter-spec #f)))))
-          ((7)
+          ((8)
           (if (ap-route-port-to-ruins?)
             (begin
               (set! (-> *game-info* current-continue)
