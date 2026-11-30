@@ -638,18 +638,18 @@
     "City Orb Search 17 (Port)" ;; 111
     "City Orb Search 18 (Port)" ;; 112
     "City Orb Search 19 (Port)" ;; 113
-    "Ring Race #1 (Desert)" ;; 114
-    "Ring Race #2 (Desert)" ;; 115
-    "Ring Race #3 (Spargus)" ;; 116
-    "Ring Race #4 (Spargus)" ;; 117
-    "Ring Race #5 (Slums/New Haven Section)" ;; 118
-    "Ring Race #6 (Industrial Section A)" ;; 119
+    "Ring Race 1 (Desert)" ;; 114
+    "Ring Race 2 (Desert)" ;; 115
+    "Ring Race 3 (Spargus)" ;; 116
+    "Ring Race 4 (Spargus)" ;; 117
+    "Ring Race 5 (Slums/New Haven Section)" ;; 118
+    "Ring Race 6 (Industrial Section A)" ;; 119
     "Destroy Egg Spiders (Desert)" ;; 120
-    "Spirit Chase #1 (Desert)" ;; 121
-    "Spirit Chase #2 (Spargus)" ;; 122
-    "Spirit Chase #3 (Slums/New Haven Section)" ;; 123
-    "Chase Timer Challenge #1 (Desert)" ;; 124
-    "Chase Timer Challenge #2 (Spargus)" ;; 125
+    "Spirit Chase 1 (Desert)" ;; 121
+    "Spirit Chase 2 (Spargus)" ;; 122
+    "Spirit Chase 3 (Slums/New Haven Section)" ;; 123
+    "Chase Timer Challenge 1 (Desert)" ;; 124
+    "Chase Timer Challenge 2 (Spargus)" ;; 125
     "Air Time Challenge (Desert)" ;; 126
     "Total Air Time Challenge (Desert)" ;; 127
     "Jump Distance Challenge (Desert)" ;; 128
@@ -751,25 +751,16 @@
     (set! sv-216 (-> *game-info* mission-list))
     (dotimes (s2-0 (length (-> *game-info* sub-task-list)))
       (let ((v0-6 (find-mission-text-at-index arg0 s2-0)))
-        (when v0-6
-          (when (and (logtest? (-> v0-6 flags) (game-task-node-flag closed)) sv-200)
-            (set! sv-200 #f)
-            (set! (-> sv-216 sv-192) sv-184)
-            (1+! sv-192)
-            )
+        (when (and v0-6 (not (logtest? (-> v0-6 flags) (game-task-node-flag closed))))
           (set! (-> sv-216 sv-192) v0-6)
           (1+! sv-192)
           ;; <ap:preserve-this> duplicate each open node.
           ;; the first will show the full task name. the second will show the node description.
-          (when (not (logtest? (-> v0-6 flags) (game-task-node-flag closed)))
-            (set! (-> sv-216 sv-192) v0-6)
-            (1+! sv-192)
-            )
+          (set! (-> sv-216 sv-192) v0-6)
+          (1+! sv-192)
           )
         )
       )
-    ;; <ap:preserve-this> side missions section, after the main missions. lists every side mission that is
-    ;; currently available or already checked, one row per task (the first open node, or any node if done).
     (set! side-last-task (game-task none))
     (dotimes (s2-0 (length (-> *game-info* sub-task-list)))
       (let ((side-node (-> *game-info* sub-task-list s2-0)))
@@ -788,6 +779,19 @@
           )
         )
       )
+    (dotimes (s2-0 (length (-> *game-info* sub-task-list)))
+      (let ((v0-6 (find-mission-text-at-index arg0 s2-0)))
+        (when (and v0-6 (logtest? (-> v0-6 flags) (game-task-node-flag closed)))
+          (when sv-200
+            (set! sv-200 #f)
+            (set! (-> sv-216 sv-192) sv-184)
+            (1+! sv-192)
+            )
+          (set! (-> sv-216 sv-192) v0-6)
+          (1+! sv-192)
+          )
+        )
+      )
     (set! (-> arg0 total-num-tasks) sv-192)
     (sort-task-node-result (-> arg0 total-num-tasks))
     (set-flags! font-ctx (font-flags kerning large))
@@ -802,10 +806,7 @@
       (let ((s2-2 (-> *game-info* mission-list))
             (s1-2 (max 0 (the int (-> this current-index))))
             )
-        ;; <ap:preserve-this> start from the task of the row above the first visible row,
-        ;; so a scrolled-to duplicate row still knows it's the second copy.
         (set! prev-task (if (> s1-2 0) (-> s2-2 (+ s1-2 -1) task) (game-task none)))
-        ;; <ap:preserve-this> the side missions header and side mission rows use our own names.
         (when (not (ap-mission-list-format! (-> s2-2 s1-2) side-header))
           (let* ((s0-1 (-> s2-2 s1-2))
                   (a1-10
@@ -903,7 +904,7 @@
                 )
               )
             )
-            (set! prev-task (-> sv-272 task)) ;; <ap:preserve-this>
+            (set! prev-task (-> sv-272 task))
             (1+! s1-2)
           )
           (set! (-> this on-screen) (< (-> font-ctx origin y) (-> s3-0 w)))

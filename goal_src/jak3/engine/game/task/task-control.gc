@@ -948,7 +948,7 @@
                         )
                     )
                   (begin
-                    (dotimes (j (the-as int (-> *ap-info-jak3* next-mission-index)) s)
+                    (dotimes (j (the-as int (-> *ap-info-jak3* next-mission-index)))
                       (if (= (-> *ap-info-jak3* missions-checked j) (the-as uint arg0))
                           (set! already-sent #t)
                           )
