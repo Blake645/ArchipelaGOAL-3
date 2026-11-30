@@ -698,6 +698,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-1"
+            :text-name (text-id progress-missions-desert-bbush-get-to-1)
             :pre-play-node (game-task-node desert-bbush-get-to-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-1-resolution)
             :pre-play-continue "desert-bbush-desd"
@@ -707,6 +708,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-2"
+            :text-name (text-id progress-missions-desert-bbush-get-to-2)
             :pre-play-node (game-task-node desert-bbush-get-to-2-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-2-resolution)
             :pre-play-continue "desert-bbush-desc"
@@ -716,6 +718,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-3"
+            :text-name (text-id progress-missions-desert-bbush-get-to-3)
             :pre-play-node (game-task-node desert-bbush-get-to-3-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-3-resolution)
             :pre-play-continue "desert-bbush-desa"
@@ -725,6 +728,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-4"
+            :text-name (text-id progress-missions-desert-bbush-get-to-4)  
             :pre-play-node (game-task-node desert-bbush-get-to-4-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-4-resolution)
             :pre-play-continue "desert-bbush-desg"
@@ -734,6 +738,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-5"
+            :text-name (text-id progress-missions-desert-bbush-get-to-5)
             :pre-play-node (game-task-node desert-bbush-get-to-5-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-5-resolution)
             :pre-play-continue "desert-bbush-desh"
@@ -743,6 +748,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-6"
+            :text-name (text-id progress-missions-desert-bbush-get-to-6)
             :pre-play-node (game-task-node desert-bbush-get-to-6-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-6-resolution)
             :pre-play-continue "desert-bbush-desc-2"
@@ -752,6 +758,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-7"
+            :text-name (text-id progress-missions-desert-bbush-get-to-7)
             :pre-play-node (game-task-node desert-bbush-get-to-7-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-7-resolution)
             :pre-play-continue "desert-bbush-dese"
@@ -761,6 +768,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-8"
+            :text-name (text-id progress-missions-desert-bbush-get-to-8)
             :pre-play-node (game-task-node desert-bbush-get-to-8-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-8-resolution)
             :pre-play-continue "desert-bbush-desb"
@@ -770,6 +778,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-9"
+            :text-name (text-id progress-missions-desert-bbush-get-to-9)
             :pre-play-node (game-task-node desert-bbush-get-to-9-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-9-resolution)
             :pre-play-continue "desert-bbush-desa-2"
@@ -779,6 +788,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-11"
+            :text-name (text-id progress-missions-desert-bbush-get-to-11)
             :pre-play-node (game-task-node desert-bbush-get-to-11-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-11-resolution)
             :pre-play-continue "desert-bbush-desg-2"
@@ -788,6 +798,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-12"
+            :text-name (text-id progress-missions-desert-bbush-get-to-12)
             :pre-play-node (game-task-node desert-bbush-get-to-12-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-12-resolution)
             :pre-play-continue "desert-bbush-desd-2"
@@ -797,6 +808,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-14"
+            :text-name (text-id progress-missions-desert-bbush-get-to-14)
             :pre-play-node (game-task-node desert-bbush-get-to-14-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-14-resolution)
             :pre-play-continue "desert-bbush-dese-2"
@@ -806,6 +818,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-16"
+            :text-name (text-id progress-missions-desert-bbush-get-to-16)
             :pre-play-node (game-task-node desert-bbush-get-to-16-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-16-resolution)
             :pre-play-continue "desert-bbush-desd-3"
@@ -815,6 +828,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-get-to-17"
+            :text-name (text-id progress-missions-desert-bbush-get-to-17)
             :pre-play-node (game-task-node desert-bbush-get-to-17-introduction)
             :kiosk-play-node (game-task-node desert-bbush-get-to-17-resolution)
             :pre-play-continue "desert-bbush-desb-2"
@@ -824,6 +838,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-18"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-18)
             :pre-play-node (game-task-node wascity-bbush-get-to-18-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-18-resolution)
             :pre-play-continue "wascitya-bbush-wasa-1"
@@ -833,6 +848,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-19"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-19)
             :pre-play-node (game-task-node wascity-bbush-get-to-19-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-19-resolution)
             :pre-play-continue "wascitya-bbush-wasa-2"
@@ -842,6 +858,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-20"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-20)
             :pre-play-node (game-task-node wascity-bbush-get-to-20-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-20-resolution)
             :pre-play-continue "wascitya-bbush-wasa-3"
@@ -851,6 +868,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-21"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-21)
             :pre-play-node (game-task-node wascity-bbush-get-to-21-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-21-resolution)
             :pre-play-continue "wascitya-bbush-wasa-4"
@@ -860,6 +878,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-22"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-22)
             :pre-play-node (game-task-node wascity-bbush-get-to-22-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-22-resolution)
             :pre-play-continue "wascityb-bbush-wasb-1"
@@ -869,6 +888,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-23"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-23)
             :pre-play-node (game-task-node wascity-bbush-get-to-23-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-23-resolution)
             :pre-play-continue "wascityb-bbush-wasb-2"
@@ -878,6 +898,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-24"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-24)
             :pre-play-node (game-task-node wascity-bbush-get-to-24-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-24-resolution)
             :pre-play-continue "wascityb-bbush-wasb-3"
@@ -887,6 +908,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-get-to-25"
+            :text-name (text-id progress-missions-wascity-bbush-get-to-25)
             :pre-play-node (game-task-node wascity-bbush-get-to-25-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-get-to-25-resolution)
             :pre-play-continue "wascityb-bbush-wasb-4"
@@ -896,6 +918,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-26"
+            :text-name (text-id progress-missions-city-bbush-get-to-26)
             :pre-play-node (game-task-node city-bbush-get-to-26-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-26-resolution)
             :pre-play-continue "ctygenb-bbush-1"
@@ -905,6 +928,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-27"
+            :text-name (text-id progress-missions-city-bbush-get-to-27)
             :pre-play-node (game-task-node city-bbush-get-to-27-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-27-resolution)
             :pre-play-continue "ctyslumb-bbush-1"
@@ -914,6 +938,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-28"
+            :text-name (text-id progress-missions-city-bbush-get-to-28)
             :pre-play-node (game-task-node city-bbush-get-to-28-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-28-resolution)
             :pre-play-continue "ctygenb-bbush-2"
@@ -923,6 +948,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-29"
+            :text-name (text-id progress-missions-city-bbush-get-to-29)
             :pre-play-node (game-task-node city-bbush-get-to-29-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-29-resolution)
             :pre-play-continue "ctygenb-bbush-3"
@@ -932,6 +958,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-30"
+            :text-name (text-id progress-missions-city-bbush-get-to-30)
             :pre-play-node (game-task-node city-bbush-get-to-30-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-30-resolution)
             :pre-play-continue "ctygenb-bbush-4"
@@ -941,6 +968,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-31"
+            :text-name (text-id progress-missions-city-bbush-get-to-31)
             :pre-play-node (game-task-node city-bbush-get-to-31-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-31-resolution)
             :pre-play-continue "ctyslumb-bbush-4"
@@ -950,6 +978,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-32"
+            :text-name (text-id progress-missions-city-bbush-get-to-32)
             :pre-play-node (game-task-node city-bbush-get-to-32-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-32-resolution)
             :pre-play-continue "ctyslumc-bbush-1"
@@ -959,6 +988,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-33"
+            :text-name (text-id progress-missions-city-bbush-get-to-33)
             :pre-play-node (game-task-node city-bbush-get-to-33-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-33-resolution)
             :pre-play-continue "ctyslumc-bbush-2"
@@ -968,6 +998,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-34"
+            :text-name (text-id progress-missions-city-bbush-get-to-34)
             :pre-play-node (game-task-node city-bbush-get-to-34-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-34-resolution)
             :pre-play-continue "ctysluma-bbush-2"
@@ -977,6 +1008,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-35"
+            :text-name (text-id progress-missions-city-bbush-get-to-35)
             :pre-play-node (game-task-node city-bbush-get-to-35-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-35-resolution)
             :pre-play-continue "ctysluma-bbush-3"
@@ -986,6 +1018,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-36"
+            :text-name (text-id progress-missions-city-bbush-get-to-36)
             :pre-play-node (game-task-node city-bbush-get-to-36-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-36-resolution)
             :pre-play-continue "ctyindb-bbush-2"
@@ -995,6 +1028,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-37"
+            :text-name (text-id progress-missions-city-bbush-get-to-37)
             :pre-play-node (game-task-node city-bbush-get-to-37-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-37-resolution)
             :pre-play-continue "ctyindb-bbush-3"
@@ -1004,6 +1038,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-38"
+            :text-name (text-id progress-missions-city-bbush-get-to-38)
             :pre-play-node (game-task-node city-bbush-get-to-38-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-38-resolution)
             :pre-play-continue "ctyinda-bbush-2"
@@ -1013,6 +1048,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-39"
+            :text-name (text-id progress-missions-city-bbush-get-to-39)
             :pre-play-node (game-task-node city-bbush-get-to-39-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-39-resolution)
             :pre-play-continue "ctyinda-bbush-3"
@@ -1022,6 +1058,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-40"
+            :text-name (text-id progress-missions-city-bbush-get-to-40)
             :pre-play-node (game-task-node city-bbush-get-to-40-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-40-resolution)
             :pre-play-continue "ctyinda-bbush-4"
@@ -1031,6 +1068,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-41"
+            :text-name (text-id progress-missions-city-bbush-get-to-41)
             :pre-play-node (game-task-node city-bbush-get-to-41-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-41-resolution)
             :pre-play-continue "ctyport-bbush-5"
@@ -1040,6 +1078,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-42"
+            :text-name (text-id progress-missions-city-bbush-get-to-42)
             :pre-play-node (game-task-node city-bbush-get-to-42-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-42-resolution)
             :pre-play-continue "ctyport-bbush-6"
@@ -1049,6 +1088,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-43"
+            :text-name (text-id progress-missions-city-bbush-get-to-43)
             :pre-play-node (game-task-node city-bbush-get-to-43-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-43-resolution)
             :pre-play-continue "ctyport-bbush-7"
@@ -1058,6 +1098,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-get-to-44"
+            :text-name (text-id progress-missions-city-bbush-get-to-44)
             :pre-play-node (game-task-node city-bbush-get-to-44-introduction)
             :kiosk-play-node (game-task-node city-bbush-get-to-44-resolution)
             :pre-play-continue "ctyport-bbush-8"
@@ -1067,6 +1108,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-ring-1"
+            :text-name (text-id progress-missions-desert-bbush-ring-1)
             :pre-play-node (game-task-node desert-bbush-ring-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-ring-1-resolution)
             :pre-play-continue "desert-bbush-desg-4"
@@ -1076,6 +1118,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-ring-2"
+            :text-name (text-id progress-missions-desert-bbush-ring-2)
             :pre-play-node (game-task-node desert-bbush-ring-2-introduction)
             :kiosk-play-node (game-task-node desert-bbush-ring-2-resolution)
             :pre-play-continue "desert-bbush-dese-1"
@@ -1085,6 +1128,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-ring-3"
+            :text-name (text-id progress-missions-wascity-bbush-ring-3)
             :pre-play-node (game-task-node wascity-bbush-ring-3-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-ring-3-resolution)
             :pre-play-continue "wascityb-bbush-wasb-5"
@@ -1094,6 +1138,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-ring-4"
+            :text-name (text-id progress-missions-wascity-bbush-ring-4)
             :pre-play-node (game-task-node wascity-bbush-ring-4-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-ring-4-resolution)
             :pre-play-continue "wascitya-bbush-wasa-5"
@@ -1103,6 +1148,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-ring-5"
+            :text-name (text-id progress-missions-city-bbush-ring-5)
             :pre-play-node (game-task-node city-bbush-ring-5-introduction)
             :kiosk-play-node (game-task-node city-bbush-ring-5-resolution)
             :pre-play-continue "ctyslumb-bbush-3"
@@ -1112,6 +1158,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-ring-6"
+            :text-name (text-id progress-missions-city-bbush-ring-6)
             :pre-play-node (game-task-node city-bbush-ring-6-introduction)
             :kiosk-play-node (game-task-node city-bbush-ring-6-resolution)
             :pre-play-continue "ctyinda-bbush-1"
@@ -1121,6 +1168,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-egg-spider-1"
+            :text-name (text-id progress-missions-desert-bbush-egg-spider-1)
             :pre-play-node (game-task-node desert-bbush-egg-spider-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-egg-spider-1-resolution)
             :pre-play-continue "desert-bbush-dese-5"
@@ -1130,6 +1178,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-spirit-chase-1"
+            :text-name (text-id progress-missions-desert-bbush-spirit-chase-1)
             :pre-play-node (game-task-node desert-bbush-spirit-chase-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-spirit-chase-1-resolution)
             :pre-play-continue "desert-bbush-desa-3"
@@ -1139,6 +1188,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-spirit-chase-2"
+            :text-name (text-id progress-missions-wascity-bbush-spirit-chase-2)
             :pre-play-node (game-task-node wascity-bbush-spirit-chase-2-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-spirit-chase-2-resolution)
             :pre-play-continue "wascityb-bbush-wasb-6"
@@ -1148,6 +1198,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-spirit-chase-3"
+            :text-name (text-id progress-missions-city-bbush-spirit-chase-3)
             :pre-play-node (game-task-node city-bbush-spirit-chase-3-introduction)
             :kiosk-play-node (game-task-node city-bbush-spirit-chase-3-resolution)
             :pre-play-continue "ctysluma-bbush-1"
@@ -1157,6 +1208,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-timer-chase-1"
+            :text-name (text-id progress-missions-desert-bbush-timer-chase-1)
             :pre-play-node (game-task-node desert-bbush-timer-chase-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-timer-chase-1-resolution)
             :pre-play-continue "desert-bbush-desd-4"
@@ -1166,6 +1218,7 @@
             )
           (new 'static 'game-task-info
             :name "wascity-bbush-timer-chase-2"
+            :text-name (text-id progress-missions-wascity-bbush-timer-chase-2)
             :pre-play-node (game-task-node wascity-bbush-timer-chase-2-introduction)
             :kiosk-play-node (game-task-node wascity-bbush-timer-chase-2-resolution)
             :pre-play-continue "wascitya-bbush-wasa-6"
@@ -1175,6 +1228,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-air-time"
+            :text-name (text-id progress-missions-desert-bbush-air-time)
             :pre-play-node (game-task-node desert-bbush-air-time-introduction)
             :kiosk-play-node (game-task-node desert-bbush-air-time-resolution)
             :pre-play-continue "desert-bbush-desc-4"
@@ -1184,6 +1238,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-total-air-time"
+            :text-name (text-id progress-missions-desert-bbush-total-air-time)
             :pre-play-node (game-task-node desert-bbush-total-air-time-introduction)
             :kiosk-play-node (game-task-node desert-bbush-total-air-time-resolution)
             :pre-play-continue "desert-bbush-desc-4"
@@ -1193,6 +1248,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-jump-distance"
+            :text-name (text-id progress-missions-desert-bbush-jump-distance)
             :pre-play-node (game-task-node desert-bbush-jump-distance-introduction)
             :kiosk-play-node (game-task-node desert-bbush-jump-distance-resolution)
             :pre-play-continue "desert-bbush-desc-4"
@@ -1202,6 +1258,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-total-jump-distance"
+            :text-name (text-id progress-missions-desert-bbush-total-jump-distance)
             :pre-play-node (game-task-node desert-bbush-total-jump-distance-introduction)
             :kiosk-play-node (game-task-node desert-bbush-total-jump-distance-resolution)
             :pre-play-continue "desert-bbush-desc-4"
@@ -1211,6 +1268,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-roll-count"
+            :text-name (text-id progress-missions-desert-bbush-roll-count)
             :pre-play-node (game-task-node desert-bbush-roll-count-introduction)
             :kiosk-play-node (game-task-node desert-bbush-roll-count-resolution)
             :pre-play-continue "desert-bbush-desc-4"
@@ -1220,6 +1278,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-time-trial-1"
+            :text-name (text-id progress-missions-desert-bbush-time-trial-1)
             :pre-play-node (game-task-node desert-bbush-time-trial-1-introduction)
             :kiosk-play-node (game-task-node desert-bbush-time-trial-1-resolution)
             :pre-play-continue "desert-bbush-desb-3"
@@ -1229,6 +1288,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-rally"
+            :text-name (text-id progress-missions-desert-bbush-rally)
             :pre-play-node (game-task-node desert-bbush-rally-introduction)
             :kiosk-play-node (game-task-node desert-bbush-rally-resolution)
             :pre-play-continue "desert-bbush-desc-5"
@@ -1238,6 +1298,7 @@
             )
           (new 'static 'game-task-info
             :name "city-bbush-port-attack"
+            :text-name (text-id progress-missions-city-bbush-port-attack)
             :pre-play-node (game-task-node city-bbush-port-attack-introduction)
             :kiosk-play-node (game-task-node city-bbush-port-attack-port-attack-load)
             :pre-play-continue "ctyport-bbush-port-4"
@@ -1247,6 +1308,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-rescue-bbush"
+            :text-name (text-id progress-missions-desert-rescue-bbush)
             :pre-play-node (game-task-node desert-rescue-bbush-introduction)
             :kiosk-play-node (game-task-node desert-rescue-bbush-resolution)
             :pre-play-continue "desert-bbush-desd-5"
@@ -1265,6 +1327,7 @@
             )
           (new 'static 'game-task-info
             :name "city-jetboard-bbush"
+            :text-name (text-id progress-missions-city-jetboard-bbush)
             :pre-play-node (game-task-node city-jetboard-bbush-introduction)
             :kiosk-play-node (game-task-node city-jetboard-bbush-resolution)
             :pre-play-continue "ctyinda-bbush-5"
@@ -1274,6 +1337,7 @@
             )
           (new 'static 'game-task-info
             :name "desert-bbush-destroy-interceptors"
+            :text-name (text-id progress-missions-desert-bbush-destroy-interceptors)
             :pre-play-node (game-task-node desert-bbush-destroy-interceptors-introduction)
             :kiosk-play-node (game-task-node desert-bbush-destroy-interceptors-resolution)
             :pre-play-continue "desert-bbush-desb-4"

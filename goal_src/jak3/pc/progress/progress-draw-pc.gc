@@ -592,78 +592,6 @@
   (none)
 )
 
-;; <ap:preserve-this> side missions in the missions menu.
-;; vanilla side missions (bbush tasks 73-137) have no :description/:text-name, so the menu can't name them.
-;; names here match the apworld's location names, indexed by (task - 73). 135 is city-gun-course-play-for-fun (not a side mission).
-(define *ap-side-mission-names*
-  (new 'static 'boxed-array :type string
-    "Desert Orb Search 1" ;; 73
-    "Desert Orb Search 2" ;; 74
-    "Desert Orb Search 3" ;; 75
-    "Desert Orb Search 4" ;; 76
-    "Desert Orb Search 5" ;; 77
-    "Desert Orb Search 6" ;; 78
-    "Desert Orb Search 7" ;; 79
-    "Desert Orb Search 8" ;; 80
-    "Desert Orb Search 9" ;; 81
-    "Desert Orb Search 10" ;; 82
-    "Desert Orb Search 11" ;; 83
-    "Desert Orb Search 12" ;; 84
-    "Desert Orb Search 13" ;; 85
-    "Desert Orb Search 14" ;; 86
-    "Spargus Orb Search 1" ;; 87
-    "Spargus Orb Search 2" ;; 88
-    "Spargus Orb Search 3" ;; 89
-    "Spargus Orb Search 4" ;; 90
-    "Spargus Orb Search 5" ;; 91
-    "Spargus Orb Search 6" ;; 92
-    "Spargus Orb Search 7" ;; 93
-    "Spargus Orb Search 8" ;; 94
-    "City Orb Search 1 (Outside Palace Ruins Section)" ;; 95
-    "City Orb Search 2 (Slums/New Haven Section)" ;; 96
-    "City Orb Search 3 (Outside Palace Ruins Section)" ;; 97
-    "City Orb Search 4 (Outside Palace Ruins Section)" ;; 98
-    "City Orb Search 5 (Outside Palace Ruins Section)" ;; 99
-    "City Orb Search 6 (Slums/New Haven Section)" ;; 100
-    "City Orb Search 7 (Slums/New Haven Section)" ;; 101
-    "City Orb Search 8 (Slums/New Haven Section)" ;; 102
-    "City Orb Search 9 (Slums/New Haven Section)" ;; 103
-    "City Orb Search 10 (Slums/New Haven Section)" ;; 104
-    "City Orb Search 11 (Industrial Section B)" ;; 105
-    "City Orb Search 12 (Industrial Section B)" ;; 106
-    "City Orb Search 13 (Industrial Section A)" ;; 107
-    "City Orb Search 14 (Industrial Section A)" ;; 108
-    "City Orb Search 15 (Industrial Section A)" ;; 109
-    "City Orb Search 16 (Port)" ;; 110
-    "City Orb Search 17 (Port)" ;; 111
-    "City Orb Search 18 (Port)" ;; 112
-    "City Orb Search 19 (Port)" ;; 113
-    "Ring Race 1 (Desert)" ;; 114
-    "Ring Race 2 (Desert)" ;; 115
-    "Ring Race 3 (Spargus)" ;; 116
-    "Ring Race 4 (Spargus)" ;; 117
-    "Ring Race 5 (Slums/New Haven Section)" ;; 118
-    "Ring Race 6 (Industrial Section A)" ;; 119
-    "Destroy Egg Spiders (Desert)" ;; 120
-    "Spirit Chase 1 (Desert)" ;; 121
-    "Spirit Chase 2 (Spargus)" ;; 122
-    "Spirit Chase 3 (Slums/New Haven Section)" ;; 123
-    "Chase Timer Challenge 1 (Desert)" ;; 124
-    "Chase Timer Challenge 2 (Spargus)" ;; 125
-    "Air Time Challenge (Desert)" ;; 126
-    "Total Air Time Challenge (Desert)" ;; 127
-    "Jump Distance Challenge (Desert)" ;; 128
-    "Total Jump Distance Challenge (Desert)" ;; 129
-    "Roll Count Challenge (Desert)" ;; 130
-    "Desert Time Trial" ;; 131
-    "Desert Rally Side Mission" ;; 132
-    "City Port Attack Side Mission" ;; 133
-    "Desert Rescue Side Mission" ;; 134
-    "" ;; 135
-    "JET-Board Side Mission (Industrial Section A)" ;; 136
-    "Destroy Marauders Side Mission (Desert)" ;; 137
-    )
-  )
 
 (defun ap-side-mission-task? ((task game-task))
   (let ((task-num (the-as int task)))
@@ -680,29 +608,6 @@
           )
       )
     found
-    )
-  )
-
-(defun ap-mission-list-format! ((node game-task-node-info) (side-header game-task-node-info))
-  "If node is the side missions header or a side mission, write its line into *temp-string* and return #t."
-  (let ((str (cond
-               ((= node side-header) "Side Missions")
-               ((ap-side-mission-task? (-> node task)) (-> *ap-side-mission-names* (- (the-as int (-> node task)) 73)))
-               (else (the-as string #f))
-               )
-             )
-        )
-    (cond
-      (str
-       (clear *pc-encoded-temp-string*)
-       (pc-encode-utf8-string str *pc-encoded-temp-string*)
-       (string-format "~S" *pc-encoded-temp-string*)
-       #t
-       )
-      (else
-        #f
-        )
-      )
     )
   )
 
@@ -743,6 +648,7 @@
   (set! (-> side-header task) (game-task none)) ;; <ap:preserve-this>
   (set! (-> sv-180 description) (text-id progress-missions-todo))
   (set! (-> sv-184 description) (text-id progress-missions-completed))
+  (set! (-> side-header description) (text-id progress-missions-side-missions))
   (progress-method-33 arg0 (-> *progress-work* body-footer))
   (let ((s3-0 (get-scissor-stack-top arg0)))
     (set! sv-188 (- (-> s3-0 w) (-> s3-0 y)))
@@ -807,24 +713,22 @@
             (s1-2 (max 0 (the int (-> this current-index))))
             )
         (set! prev-task (if (> s1-2 0) (-> s2-2 (+ s1-2 -1) task) (game-task none)))
-        (when (not (ap-mission-list-format! (-> s2-2 s1-2) side-header))
-          (let* ((s0-1 (-> s2-2 s1-2))
-                  (a1-10
-                    (if (and (logtest? (-> s0-1 flags) (game-task-node-flag closed)) (task-complete? *game-info* (-> s0-1 task)))
-                      (-> *game-info* play-list (-> s0-1 task) text-name)
-                      ;; <ap:preserve-this> identify duplicate or dummy nodes.
-                      (if (or (= (-> s0-1 task) prev-task)
-                              (= (-> s0-1 task) (game-task none)))
-                          (-> s0-1 description)
-                          (-> *game-info* play-list (-> s0-1 task) text-name)
-                          )
-                    )
+        (let* ((s0-1 (-> s2-2 s1-2))
+                (a1-10
+                  (if (and (logtest? (-> s0-1 flags) (game-task-node-flag closed)) (task-complete? *game-info* (-> s0-1 task)))
+                    (-> *game-info* play-list (-> s0-1 task) text-name)
+                    ;; <ap:preserve-this> identify duplicate or dummy nodes.
+                    (if (or (= (-> s0-1 task) prev-task)
+                            (= (-> s0-1 task) (game-task none)))
+                        (-> s0-1 description)
+                        (-> *game-info* play-list (-> s0-1 task) text-name)
+                        )
                   )
                 )
-            (set! sv-256 (lookup-text! *common-text* a1-10 #f))
-            )
-          (string-format "~S" sv-256)
+              )
+          (set! sv-256 (lookup-text! *common-text* a1-10 #f))
           )
+        (string-format "~S" sv-256)
         (let ((f28-0 (print-game-text *temp-string* font-ctx #t 44 (bucket-id hud-draw-hud-alpha)))
               (text-start-x (adjust-x-if-needed (+ 10.0 (-> s3-0 x))))
               )
@@ -840,14 +744,6 @@
             (set! sv-272 (-> s2-2 s1-2))
             (set! (-> font-ctx origin x) text-start-x)
             (cond
-              ;; <ap:preserve-this> "Side Missions" header, drawn like the To Do / Completed headers.
-              ((= sv-272 side-header)
-                (set! (-> font-ctx color) (font-color font-color-34))
-                (ap-mission-list-format! sv-272 side-header)
-                (let ((f26-0 (-> font-ctx origin y)))
-                  (set! (-> font-ctx origin y) (+ f26-0 (print-game-text *temp-string* font-ctx #f 44 (bucket-id hud-draw-hud-alpha))))
-                )
-              )
               ;; <ap:preserve-this> side mission row: done/todo icon from its AP check, then its name.
               ((ap-side-mission-task? (-> sv-272 task))
                 (string-format "~S" (lookup-text! *common-text*
@@ -860,8 +756,8 @@
                 (print-game-text *temp-string* font-ctx #f 44 (bucket-id hud-draw-hud-alpha))
                 (set-color! font-ctx (font-color font-color-32))
                 (set! (-> font-ctx origin x) (+ mission-circle-icon-width (adjust-x-if-needed (+ 14.0 (-> s3-0 x)))))
-                (ap-mission-list-format! sv-272 side-header)
                 (let ((f26-0 (-> font-ctx origin y)))
+                  (string-format "~S" (lookup-text! *common-text* (-> *game-info* play-list (-> sv-272 task) text-name) #f))
                   (set! (-> font-ctx origin y) (+ f26-0 (print-game-text *temp-string* font-ctx #f 44 (bucket-id hud-draw-hud-alpha))))
                 )
               )
@@ -877,7 +773,9 @@
                 )
                 (set! (-> font-ctx origin x) text-start-x)
                 (cond
-                  ((or (= sv-288 (text-id progress-missions-todo)) (= sv-288 (text-id progress-missions-completed)))
+                  ((or (= sv-288 (text-id progress-missions-todo))
+                       (= sv-288 (text-id progress-missions-completed))
+                       (= sv-288 (text-id progress-missions-side-missions))) ;; <ap:preserve-this>
                     (set! (-> font-ctx color) (font-color font-color-34))
                   )
                   ;; <ap:preserve-this> don't show an icon for the duplicate (description) row, just indent it under the name.
