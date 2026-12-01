@@ -4301,10 +4301,7 @@
               :user-count 3
               )
             :borrow '()
-            :open? (lambda () (or (not (task-node-closed? (game-task-node wascity-defend-get-to)))
-                           (task-node-closed? (game-task-node wascity-defend-resolution))
-                           )
-                    )
+            :open? (lambda () (not (task-node-open? (game-task-node wascity-defend-resolution))))
             :on-close #f
             :reset (new 'static 'task-reset-info
               :restart-info #f
