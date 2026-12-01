@@ -1641,6 +1641,7 @@
   (pass-indb-sluma-acquried #x2125)
   (pass-slumb-genb-acquried #x2126)
   (cypher-glyph-acquried #x2127)
+  (sidekick-acquired #x212a)
   (progress-go-home #x2128)
 
   (ap-connect-and-start #x2129)

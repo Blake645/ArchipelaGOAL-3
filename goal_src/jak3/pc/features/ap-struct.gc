@@ -362,6 +362,10 @@
 
 (defun ap-item-received! ((item symbol))
   (case item
+      (('sidekick)
+        (let ((dummy-node (eval-single-cmd! (game-task-node-command add-sidekick))))
+          (queue-important-talker! "daxter01"))
+        )
     (('gun-red-1)
       (let ((dummy-node (eval-single-cmd! (game-task-node-command add-gun-red-1))))
         (queue-important-talker! "red001")) ;; scatter gun

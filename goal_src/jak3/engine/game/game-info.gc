@@ -587,14 +587,14 @@
  (reset! (-> *display* total-game-clock))
  (if (!= (-> *ap-info-jak3* connection-status) (ap-connection-status default))
      (begin
-       (set! (-> this features) (logior (game-feature jakc sidekick board-zap board-trail) (-> this features)))
+       (set! (-> this features) (logior (game-feature jakc board-zap board-trail) (-> this features)))
        (set! (-> this items) (logior (game-items) (-> this items)))
        (set! (-> this vehicles) (logior (game-vehicles) (-> this vehicles)))
        (set! (-> this secrets) (logior (game-secrets) (-> this secrets)))
        (set! (-> this purchase-secrets) (logior (game-secrets) (-> this purchase-secrets)))
        )
      (begin
-       (set! (-> this features) (game-feature jakc sidekick board-zap board-trail))
+       (set! (-> this features) (game-feature jakc board-zap board-trail))
        (set! (-> this items) (game-items))
        (set! (-> this vehicles) (game-vehicles))
        (set! (-> this secrets) (game-secrets))
