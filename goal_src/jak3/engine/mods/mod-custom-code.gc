@@ -192,7 +192,7 @@
              (dir (-> self both-messages messages i dir))
              (player (-> self both-messages messages i player-name))
              (is-trap? (or (-> self both-messages messages i trap?)
-                           (!= -1 (string-position "TRAP" item))))
+                           (!= -1 (string-position "Trap" item))))
              (is-filler? (-> self both-messages messages i filler?))
              (msg (if (string= dir "")
                     (cond
@@ -439,7 +439,7 @@
                 )
               )
             )
-        (let ((gp-0 (new 'stack 'font-context *font-default-matrix* (if (not (-> *pc-settings* use-vis?)) (adjust-x-if-needed -75) 10) 280 0.0 (font-color default) (font-flags shadow kerning))))
+        (let ((gp-0 (new 'stack 'font-context *font-default-matrix* (if (not (-> *pc-settings* use-vis?)) (the int (adjust-x-if-needed -75.0)) 10) 280 0.0 (font-color default) (font-flags shadow kerning))))
           (let ((v1-12 gp-0)) (set! (-> v1-12 width) (the float 500)))
           (let ((v1-13 gp-0)) (set! (-> v1-13 height) (the float 150)))
           (set! (-> gp-0 flags) (font-flags shadow kerning middle middle-vert large))
