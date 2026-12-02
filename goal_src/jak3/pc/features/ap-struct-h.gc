@@ -36,6 +36,7 @@
     (minigame-medal-checks     uint8)
     (orbs-per-bundle           uint8)
     (orbsanity                 uint8)
+    (randomize-daxter          uint8)
     ))
 
 (deftype ap-info-jak3 (structure)

@@ -3375,10 +3375,12 @@ and neg-state is greater than or equal to neg.
                             )
                           (new 'static 'talker-speech-class
                             :name "dax624"
-                            :channel (gui-channel daxter)
-                            :flags (talker-flags play-only-once auto-save-once-on-exit)
+                            :channel (gui-channel alert)
+                            :flags (talker-flags slide-in play-only-once auto-save-once-on-exit)
                             :speech #x167
+                            :text-duration (seconds 5)
                             :neg #x1
+                            :text-message (text-id sidekick-acquired)
                             :on-close #f
                             :camera #f
                             )
@@ -3782,18 +3784,6 @@ and neg-state is greater than or equal to neg.
                             :channel (gui-channel sig)
                             :speech #x18d
                             :neg #x1
-                            :on-close #f
-                            :camera #f
-                            )
-                          (new 'static 'talker-speech-class
-                            :name "daxter01"
-                            :channel (gui-channel alert)
-                            :flags (talker-flags reduce-volume slide-in)
-                            :speech #x18e
-                            :text-duration (seconds 5)
-                            :delay (seconds 3)
-                            :neg #x1
-                            :text-message (text-id sidekick-acquired)
                             :on-close #f
                             :camera #f
                             )

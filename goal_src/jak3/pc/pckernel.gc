@@ -871,6 +871,7 @@
     (format file "  (completion-mission-count ~D)~%" (-> obj completion-mission-count))
     (format file "  (orbs-per-bundle ~D)~%" (-> obj orbs-per-bundle))
     (format file "  (orbsanity? ~A)~%" (-> obj orbsanity?))
+    (format file "  (randomize-daxter? ~A)~%" (-> obj randomize-daxter?))
     ;; file trailer
     (format file "  )~%")
     (file-stream-close file))
@@ -908,6 +909,7 @@
                (("completion-mission-count") (set! (-> obj completion-mission-count) (the-as uint8 (file-stream-read-int file))))
                (("orbs-per-bundle") (set! (-> obj orbs-per-bundle) (the-as uint8 (file-stream-read-int file))))
                (("orbsanity?") (set! (-> obj orbsanity?) (file-stream-read-symbol file)))
+               (("randomize-daxter?") (set! (-> obj randomize-daxter?) (file-stream-read-symbol file)))
                ))))))
     (inspect file)
     (file-stream-close file))
