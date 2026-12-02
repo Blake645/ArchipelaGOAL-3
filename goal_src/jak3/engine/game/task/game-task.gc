@@ -3576,6 +3576,7 @@
             :open? (lambda ((arg0 game-task-node-info))
           (and (logtest? (-> *game-info* vehicles) (game-vehicles v-snake))
                (logtest? (-> *game-info* items) (game-items pass-front-gate))
+               (logtest? (-> *game-info* features) (game-feature sidekick))
           )
             )
             :on-close #f
@@ -5019,6 +5020,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items and features.
             :open? (lambda ((arg0 game-task-node-info))
           (and (ap-route-spargus-to-monk-temple?)
+               (logtesta? (-> *game-info* features) (game-feature sidekick))
                (logtest? (-> *game-info* features) (game-feature gun-yellow-1 gun-yellow-2 gun-blue-1 gun-blue-2 gun-blue-3))
                )
             )
@@ -5172,7 +5174,7 @@
             :borrow '()
             :open? (lambda ((arg0 game-task-node-info))
           (and (ap-route-spargus-to-monk-temple?)
-               (logtesta? (-> *game-info* features) (game-feature gun artifact-invis))
+               (logtesta? (-> *game-info* features) (game-feature gun artifact-invis sidekick))
                )
             )
             :on-close #f
@@ -7670,8 +7672,10 @@
             :manager #f
             :borrow '()
             :open? (lambda ((arg0 game-task-node-info))
-            (ap-route-spargus-to-port?)
+            (and (ap-route-spargus-to-port?)
+                  (logtest? (-> *game-info* features) (game-feature sidekick))
             )
+              )
             :on-close #f
             :reset #f
             :suck-death-count #xa5
@@ -8932,6 +8936,7 @@
               ;; <ap:preserve-this> added open hook to check for archipelago items and features.
             :open? (lambda ((arg0 game-task-node-info))
             (and (ap-route-port-to-indb?)
+                (logtesta? (-> *game-info* features) (game-feature sidekick))
                 (logtest? (-> *game-info* features) (game-feature gun-yellow-1 gun-yellow-2 gun-blue-1 gun-blue-2 gun-blue-3))
                  )
               )
@@ -9981,7 +9986,10 @@
             :manager #f
             :borrow '()
             :open? (lambda ((arg0 game-task-node-info))
-            (ap-route-port-to-inda?))
+            (and(ap-route-port-to-inda?)
+            (logtest? (-> *game-info* features) (game-feature sidekick))
+            )
+              )
             :on-close #f
             :reset #f
             :suck-death-count #xa5
@@ -11903,7 +11911,7 @@
             :open? (lambda ((arg0 game-task-node-info))
           (and  (ap-route-port-to-hq?)
                 (logtest? (-> *game-info* items) (game-items cypher-gliph))
-                (logtest? (-> *game-info* features) (game-feature gun))
+                (logtesta? (-> *game-info* features) (game-feature sidekick gun))
           )
             )
             :on-close #f
@@ -12193,7 +12201,7 @@
             :open? (lambda ((arg0 game-task-node-info))
           (and  (ap-route-port-to-hq?)
                 (logtest? (-> *game-info* items) (game-items cypher-gliph))
-                (logtest? (-> *game-info* features) (game-feature gun))
+                (logtesta? (-> *game-info* features) (game-feature sidekick gun))
                 (task-node-closed? (game-task-node factory-sky-battle-resolution))
           )
             )
@@ -13028,7 +13036,7 @@
             :open? (lambda ((arg0 game-task-node-info))
           (and  (ap-route-port-to-hq?)
                 (logtest? (-> *game-info* items) (game-items cypher-gliph))
-                (logtest? (-> *game-info* features) (game-feature gun))
+                (logtesta? (-> *game-info* features) (game-feature sidekick gun))
                 (task-node-closed? (game-task-node factory-assault-resolution))
           )
             )

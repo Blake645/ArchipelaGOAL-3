@@ -62,7 +62,7 @@
 
 (defun queue-important-talker! ((speech-name string))
   (when (and (not *ap-suppress-initial-talkers?*)
-             (not (eq? (current-level-name) 'wasintro)))
+             (not (and *target* (= (-> *target* current-level name) 'wasintro))))
     (script-eval (list 'talker-spawn speech-name))
     )
   (none)
