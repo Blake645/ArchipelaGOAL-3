@@ -1776,6 +1776,10 @@
   (progress-missions-desert-bbush-destroy-interceptors #x2440)
   (progress-missions-side-missions #x2450)
   (progress-menu-temple #x2451)
+  (credits-ap-1 #x2452)
+  (credits-ap-2 #x2453)
+  (credits-ap-0 #x2454)
+  (credits-ap-3 #x2455)
 
   ;; mod text
   (pad-triangle #x2000)

@@ -8,6 +8,10 @@
 ;; DECOMP BEGINS
 
 (define *credits-ids* (the-as (array text-id) (new 'static 'boxed-array :type text-id
+                                               (text-id credits-ap-0)
+                                               (text-id credits-ap-1)
+                                               (text-id credits-ap-2)
+                                               (text-id credits-ap-3)
                                                (text-id credits-020f)
                                                (text-id credits-0211)
                                                (text-id credits-0212)
