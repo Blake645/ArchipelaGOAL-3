@@ -2417,7 +2417,6 @@
                 :action (game-task-action say)
                 :tex (game-task-icon gaticon-02)
                 :scene "desert-course-race-intro"
-                :distance (meters 29)
                 )
               (new 'static 'game-task-event
                 :actor (game-task-actor minimap)
@@ -2879,7 +2878,6 @@
                 :action (game-task-action say)
                 :tex (game-task-icon gaticon-02)
                 :scene "desert-artifact-race-1-intro"
-                :distance (meters 55)
                 )
               (new 'static 'game-task-event
                 :actor (game-task-actor pecker)
@@ -4169,7 +4167,7 @@
               )
             :on-open #f
             :manager #f
-            :borrow '((waswide 0 lkleever special))
+            :borrow '((waswide 1 lkleever special))
             :open? (lambda ((arg0 game-task-node-info))
           (logtest? (-> *game-info* features) (game-feature gun-turret))
           )
@@ -4218,7 +4216,7 @@
               :on-complete '(begin (want-continue "wascityb-seem"))
               :on-fail #f
               )
-            :borrow '((waswide 0 lkleever special))
+            :borrow '((waswide 1 lkleever special))
             :open? #f
             :on-close #f
             :reset (new 'static 'task-reset-info
@@ -10258,7 +10256,7 @@
               )
             :on-open #f
             :manager #f
-            :borrow '((wasdoors 0 lsig special))
+            :borrow '((wasdoors 1 lsig special))
             ;; <ap:preserve-this> added open hook to check for archipelago items and features.
             :open? (lambda ((arg0 game-task-node-info))
             (and (logtest? (-> *game-info* items) (game-items pass-front-gate))
@@ -10299,7 +10297,7 @@
               )
             :on-open #f
             :manager #f
-            :borrow '((wasdoors 0 lsig special))
+            :borrow '((wasdoors 1 lsig special))
             :open? #f
             :on-close #f
             :reset (new 'static 'task-reset-info
@@ -10356,7 +10354,7 @@
               :on-complete '(begin (talker-spawn "keir003"))
               :on-fail #f
               )
-            :borrow '((desert-game alias desert copy desrace1 special) (wasdoors 0 lsig special))
+            :borrow '((desert-game alias desert copy desrace1 special) (wasdoors 1 lsig special))
             :open? #f
             :on-close #f
             :reset (new 'static 'task-reset-info

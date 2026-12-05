@@ -9088,7 +9088,7 @@
                   :callback-list '((36 . waswide-deactivate) (35 . waswide-activate) (33 . waswide-login))
                   :borrow (new 'static 'level-borrow-info
                     :alias #f
-                    :borrow-size (new 'static 'array uint16 5 #x320 #x0 #x0 #x0 #x0)
+                    :borrow-size (new 'static 'array uint16 5 #x320 #x1f4 #x0 #x0 #x0)
                     :borrow-info (new 'static 'array object 5 #f #f #f #f #f)
                     )
                   :bottom-height (meters -150)
@@ -10334,7 +10334,7 @@
                    :callback-list '((36 . wasdoors-deactivate) (35 . wasdoors-activate))
                    :borrow (new 'static 'level-borrow-info
                      :alias #f
-                     :borrow-size (new 'static 'array uint16 5 #x4dd #x0 #x0 #x0 #x0)
+                     :borrow-size (new 'static 'array uint16 5 #x450 #x21c #x0 #x0 #x0)
                      :borrow-info (new 'static 'array object 5 #f #f #f #f #f)
                      )
                    :bottom-height (meters -150)
