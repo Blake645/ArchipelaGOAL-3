@@ -3356,9 +3356,12 @@
     (if (logtest? (-> self info mask) (task-manager-mask time-limit))
         (hud-timer-handler self)
         )
+        ;; <ap:preserve-this> remove text to bring the mod closer to retail mode
+    #|
     (if (and *debug-segment* (not *editable*))
         (format *stdebug* "task-manager ~A alive~%" (-> self node-info name))
         )
+      |#
     (task-manager-method-26 self)
     )
   :code sleep-code

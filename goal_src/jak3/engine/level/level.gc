@@ -3694,6 +3694,8 @@
         )
       )
     )
+;; <ap:preserve-this> remove text to bring the mod closer to retail mode
+    #|
   (when (and (not *display-capture-mode*) (= *cheat-mode* 'debug))
     (dotimes (s5-3 (-> this length))
       (let ((v1-104 (-> this level s5-3)))
@@ -3708,6 +3710,7 @@
         )
       )
     )
+    |#
   (countdown (v1-108 10)
     (when (-> this level v1-108 inside-boxes?)
       (set! v1-109 #f)
