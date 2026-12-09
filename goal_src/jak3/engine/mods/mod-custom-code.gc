@@ -590,6 +590,22 @@
           )
         )
       )
+    (let ((region-1372 (region-lookup-by-id 1372)))
+      (when region-1372
+        (set! (-> region-1372 on-enter)
+          '(cond
+            ((task-closed? "temple-defend-introduction") (want-display 'templeb 'display))
+            ((task-closed? "desert-oasis-defense-resolution") (begin (want-display 'templec 'display) (want-display 'templeb 'display)))
+            (else (want-display 'templeb 'display)))
+          )
+        (set! (-> region-1372 on-exit)
+          '(cond
+            ((task-closed? "temple-defend-introduction") (want-display 'templeb #f))
+            ((task-closed? "desert-oasis-defense-resolution") (begin (want-display 'templec #f) (want-display 'templeb #f)))
+            (else (want-display 'templeb #f)))
+          )
+        )
+      )
     (let ((region-1504 (region-lookup-by-id 1504)))
       (when region-1504
         (set! (-> region-1504 on-enter)
