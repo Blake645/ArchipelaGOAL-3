@@ -577,7 +577,7 @@
       (when region-1528
         (set! (-> region-1528 on-enter)
           '(begin
-            (when (task-open? "temple-climb-introduction") (scene-play "temple-climb-intro")) (want-sound wasall1 temple1 temple6))
+            (when (task-open? "temple-climb-introduction") (scene-play "temple-climb-intro")) (want-sound 'wasall1 'temple1 'temple6))
           )
         )
       )
@@ -674,7 +674,7 @@
       (when region-1507
         (set! (-> region-1507 on-enter)
           '(begin
-            (when (task-open? "temple-tests-oracle") (task-closed? "temple-tests-hover-training") (scene-play "temple-tests-res-a"))
+            (when (and (task-open? "temple-tests-oracle") (task-closed? "temple-tests-hover-training")) (scene-play "temple-tests-res-a"))
           )
           )
         )
@@ -683,7 +683,7 @@
       (when region-1761
         (set! (-> region-1761 on-enter)
           '(begin
-            (when (task-open? "temple-tests-door-1") (send-event *target) 'end-mode 'freeze #t)
+            (when (task-open? "temple-tests-door-1") (send-event *target* 'end-mode 'freeze #t))
           )
           )
         )
@@ -692,7 +692,7 @@
       (when region-1699
         (set! (-> region-1699 on-enter)
           '(begin
-            (when (task-closed? "temple-defend-introduction") (send-event *target) 'end-mode 'freeze #t)
+            (when (task-closed? "temple-defend-introduction") (send-event *target* 'end-mode 'freeze #t))
           )
           )
         )
