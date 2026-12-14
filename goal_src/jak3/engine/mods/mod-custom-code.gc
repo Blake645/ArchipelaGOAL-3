@@ -779,8 +779,8 @@
       (when region-1391
         (set! (-> region-1391 on-enter)
           '(begin
-            (when (task-closed? "palace-ruins-patrol-stadium") (task-close! "palace-ruins-patrol-resolution")
-                  (task-open? "palace-ruins-attack-introduction") (scene-play "palace-ruins-attack-intro"))
+            (when (task-closed? "palace-ruins-patrol-stadium") (task-close! "palace-ruins-patrol-resolution"))
+            (when (task-open? "palace-ruins-attack-introduction") (scene-play "palace-ruins-attack-intro"))
           )
           )
         )
