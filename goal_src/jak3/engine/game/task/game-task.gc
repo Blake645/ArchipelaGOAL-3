@@ -4167,7 +4167,7 @@
               )
             :on-open #f
             :manager #f
-            :borrow '((waswide 1 lkleever special))
+            :borrow '((wascityb 0 lkleever special))
             :open? (lambda ((arg0 game-task-node-info))
           (logtest? (-> *game-info* features) (game-feature gun-turret))
           )
