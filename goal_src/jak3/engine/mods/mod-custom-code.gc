@@ -581,6 +581,11 @@
           )
         )
       )
+    (let ((region-1919 (region-lookup-by-id 1919)))
+      (when region-1919
+        (set! (-> region-1919 on-enter) #f)
+        )
+      )
     (let ((region-1675 (region-lookup-by-id 1675)))
       (when region-1675
         (set! (-> region-1675 on-enter)
