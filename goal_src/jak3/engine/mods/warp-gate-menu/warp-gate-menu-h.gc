@@ -65,7 +65,13 @@
                 :level-name 'volcanox
                 :continue-name "volcanox-warp"
                 :text-id (text-id volcano-name) ;"Volcano"
-                :allow-when (lambda () (task-open? "volcano-darkeco-introduction")) ;; volcano mission required
+                :allow-when (lambda () (or (task-open? "volcano-darkeco-introduction")
+                                           (task-open? "volcano-darkeco-catch-flut")
+                                           (task-open? "volcano-darkeco-indax-1-introduction")
+                                           (task-open? "volcano-darkeco-indax-1")
+                                           (task-open? "volcano-darkeco-indax-2-introduction")
+                                           (task-open? "volcano-darkeco-indax-2")
+                                           (task-open? "volcano-darkeco-resolution"))) ;; volcano mission required
                 :forbid-when #f
                 :on-activate #f
                 )
@@ -73,7 +79,10 @@
                 :level-name 'minec
                 :continue-name "minec-start"
                 :text-id (text-id mine-name) ;"Eco Mines"
-                :allow-when (lambda () (task-open? "mine-explore-introduction")) ;; mine mission required
+                :allow-when (lambda () (or (task-open? "mine-explore-introduction")
+                                           (task-open? "mine-explore-elevator")
+                                           (task-open? "mine-explore-armor")
+                                           (task-open? "mine-explore-resolution"))) ;; mine mission required
                 :forbid-when #f
                 :on-activate #f
                 )

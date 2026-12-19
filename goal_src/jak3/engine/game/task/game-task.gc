@@ -15402,7 +15402,7 @@
             :task (game-task desert-final-boss)
             :name "desert-final-boss-resolution"
             :when-open #f
-            :flags (game-task-node-flag close-task act3)
+            :flags (game-task-node-flag close-task act3 exclusive)
             :parent-node (new 'static 'array game-task-node 4
               (game-task-node desert-final-boss-climb)
               (game-task-node none)
