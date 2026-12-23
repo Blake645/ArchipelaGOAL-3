@@ -49,8 +49,8 @@ on:
         type: "boolean"
       skipMacOS:
         description: "Whether to skip macOS builds, defaults to `false`"
-        required: false
-        default: false
+        required: true
+        default: true
         type: "boolean"
     secrets:
       token:
