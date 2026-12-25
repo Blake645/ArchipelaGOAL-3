@@ -53,6 +53,9 @@ Without this corrector, the fogginess of the world would change as the FOV chang
 
 (define *math-camera-fog-correction* (new 'global 'fog-corrector))
 
+;; <ap:preserve-this> australia trap
+(define *ap-upside-down?* #f)
+
 ;; ERROR: Failed store: (s.w! a0-43 v1-54) at op 457
 ;; ERROR: Failed store: (s.w! (+ a0-43 4) a1-9) at op 461
 ;; ERROR: Failed store: (s.w! (+ a0-43 8) a1-10) at op 463
@@ -213,7 +216,10 @@ Without this corrector, the fogginess of the world would change as the FOV chang
             (set! (-> arg0 isometric vector 3 z) (the-as float (- (the-as int (-> arg0 isometric vector 3 z)) 1)))
             ;; also do mirror game check here.
             (when *PC-MIRROR-MODE-SET*
-              (*! (-> arg0 perspective vector 0 x) -1.)))
+              (*! (-> arg0 perspective vector 0 x) -1.))
+            ;; <ap:preserve-this> australia trap: flip vertically
+            (when *ap-upside-down?*
+              (*! (-> arg0 perspective vector 1 y) -1.)))
           )
         (set! (-> arg0 isometric trans w) f30-0)
         (let ((f1-28 (-> arg0 perspective rvec x))

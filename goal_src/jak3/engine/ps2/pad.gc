@@ -118,6 +118,23 @@
 (define *cheat-mode* #t)
 (define *ap-reverse-controls?* #f)
 
+;; <ap:preserve-this> input lag trap
+(define *ap-input-lag?* #f)
+(define *ap-lag-buttons* (new 'static 'array uint16 64))
+(define *ap-lag-sticks* (new 'static 'array uint8 256))
+(define *ap-lag-index* 0)
+
+(defun ap-input-lag-reset! ()
+  "Fill the lag buffer with 'no input' so the trap doesn't replay stale presses."
+  (dotimes (i 64)
+    (set! (-> *ap-lag-buttons* i) (the-as uint 0))
+    (set! (-> *ap-lag-sticks* (* i 4)) (the-as uint 128))
+    (set! (-> *ap-lag-sticks* (+ (* i 4) 1)) (the-as uint 128))
+    (set! (-> *ap-lag-sticks* (+ (* i 4) 2)) (the-as uint 128))
+    (set! (-> *ap-lag-sticks* (+ (* i 4) 3)) (the-as uint 128)))
+  (set! *ap-lag-index* 0)
+  (none))
+
 (deftype hw-cpad (basic)
   "Data that comes directly from hardware.
    It's 32 bytes + type tag (ignored by C kernel)."
@@ -396,6 +413,24 @@
         (cpad-get-data pad)
         (adjust-to-screen-flip pad)
         (gun-trigger-buttons-swap! pad)
+        ;; <ap:preserve-this> input lag trap: feed the game inputs from a few frames ago
+        (when (and *ap-input-lag?* (zero? pad-idx) (= *master-mode* 'game))
+          (let* ((i *ap-lag-index*)
+                 (lag (min 63 (max 1 (/ (the int (-> *pc-settings* target-fps)) 4))))
+                 (j (logand (- (+ i 64) lag) 63)))
+            ;; store this frame's real input
+            (set! (-> *ap-lag-buttons* i) (-> pad button0))
+            (set! (-> *ap-lag-sticks* (* i 4)) (-> pad leftx))
+            (set! (-> *ap-lag-sticks* (+ (* i 4) 1)) (-> pad lefty))
+            (set! (-> *ap-lag-sticks* (+ (* i 4) 2)) (-> pad rightx))
+            (set! (-> *ap-lag-sticks* (+ (* i 4) 3)) (-> pad righty))
+            ;; replace it with the input from `lag` frames ago
+            (set! (-> pad button0) (-> *ap-lag-buttons* j))
+            (set! (-> pad leftx) (-> *ap-lag-sticks* (* j 4)))
+            (set! (-> pad lefty) (-> *ap-lag-sticks* (+ (* j 4) 1)))
+            (set! (-> pad rightx) (-> *ap-lag-sticks* (+ (* j 4) 2)))
+            (set! (-> pad righty) (-> *ap-lag-sticks* (+ (* j 4) 3)))
+            (set! *ap-lag-index* (logand (+ i 1) 63))))
         (cond
           ((not (logtest? (-> pad valid) 128))
            (dotimes (motor-idx 2)

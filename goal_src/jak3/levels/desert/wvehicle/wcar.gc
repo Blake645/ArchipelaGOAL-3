@@ -4234,3 +4234,34 @@
               :bounds (static-spherem 0 0 0 1.15)
               :shadow fox-wheel-blur-shadow-mg
               )
+
+(define *ap-nitro-orig* (new 'static 'array float 2 0.0 0.0))
+(define *ap-nitro-target* (the-as rigid-body-vehicle-constants #f))
+
+(defun ap-trap-nitro! ((on? symbol))
+  (cond
+    (on?
+     (when (not *ap-nitro-target*)
+       (let ((c (case (-> *game-info* current-vehicle)
+                  (((vehicle-type-u8 v-turtle)) *v-turtle-constants*)
+                  (((vehicle-type-u8 v-snake)) *v-snake-constants*)
+                  (((vehicle-type-u8 v-scorpion)) *v-scorpion-constants*)
+                  (((vehicle-type-u8 v-toad)) *v-toad-constants*)
+                  (((vehicle-type-u8 v-fox)) *v-fox-constants*)
+                  (((vehicle-type-u8 v-rhino)) *v-rhino-constants*)
+                  (((vehicle-type-u8 v-mirage)) *v-mirage-constants*)
+                  (((vehicle-type-u8 v-x-ride)) *v-x-ride-constants*)
+                  (else (the-as rigid-body-vehicle-constants #f)))))
+         (when c
+           (set! *ap-nitro-target* c)
+           (set! (-> *ap-nitro-orig* 0) (-> c transmission final-drive-ratio))
+           (set! (-> *ap-nitro-orig* 1) (-> c engine max-torque))
+           (set! (-> c transmission final-drive-ratio) (/ (-> *ap-nitro-orig* 0) 2.5))
+           (set! (-> c engine max-torque) (* 6.0 (-> *ap-nitro-orig* 1)))))))
+    (else
+     (let ((c *ap-nitro-target*))
+       (when c
+         (set! (-> c transmission final-drive-ratio) (-> *ap-nitro-orig* 0))
+         (set! (-> c engine max-torque) (-> *ap-nitro-orig* 1))
+         (set! *ap-nitro-target* #f)))))
+  (if *ap-nitro-target* #t #f))

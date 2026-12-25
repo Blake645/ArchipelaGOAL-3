@@ -498,3 +498,17 @@
   0
   (none)
   )
+
+;; <ap:preserve-this> traffic trap: more marauders, spawning faster
+(defun ap-trap-marauder-swarm! ((on? symbol) (count int))
+  (let ((s *was-squad-control*))
+    (cond
+      (on?
+       (when (> (-> s target-count) 0)
+         (set! (-> s target-count) count))
+       (set! (-> s max-spawn-delay) (the-as uint 60)))
+      (else
+       (if (> (-> s target-count) 4)
+           (set! (-> s target-count) 4))
+       (set! (-> s max-spawn-delay) (the-as uint 300)))))
+  (none))

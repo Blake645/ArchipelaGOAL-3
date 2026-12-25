@@ -12,6 +12,15 @@
 (define *ap-important-item-queue* '())
 (define *ap-talker-cooldown-timer* (the time-frame 0))
 (define *ap-suppress-initial-talkers?* #t)
+(define-extern ap-trap-explode-vehicle! (function symbol))
+(define-extern ap-trap-marauder-swarm! (function symbol int none))
+(define-extern ap-trap-nitro! (function symbol symbol))
+(define-extern *ap-input-lag?* symbol)
+(define-extern ap-input-lag-reset! (function none))
+
+(defun ap-wcar-loaded? ()
+  (let ((s (level-status? *level* 'wasall #f)))
+    (or (= s 'active) (= s 'loaded))))
 
 (define *ap-info-jak3* (new 'static 'ap-info-jak3))
 (pc-get-archipelago-struct)
@@ -985,6 +994,62 @@
               (set! *ap-reverse-controls?* #t)
               (suspend-for (seconds (-> *ap-info-jak3* trap-duration)))
               (set! *ap-reverse-controls?* #f))))
+        (('rush-hour) ;; traffic trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration)))))
+                    (count (rand-vu-int-range 4 10)))
+                (while (< (current-time) end-time)
+                  (if (ap-wcar-loaded?) (ap-trap-marauder-swarm! #t count))
+                  (suspend))
+                (if (ap-wcar-loaded?) (ap-trap-marauder-swarm! #f 0))))))
+        (('kaboom) ;; explode trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration))))))
+                (while (and (< (current-time) end-time) (not (ap-trap-explode-vehicle!)))
+                  (suspend))))))
+        (('nos) ;; nitro trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration))))))
+                (while (< (current-time) end-time)
+                  (when (and (ap-wcar-loaded?) *target* (focus-test? *target* pilot))
+                    (ap-trap-nitro! #t))
+                  (suspend))
+                (if (ap-wcar-loaded?) (ap-trap-nitro! #f))))))
+        (('yeet) ;; launch trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration))))))
+                (while (and (< (current-time) end-time)
+                            (or (movie?) (not *target*) (focus-test? *target* pilot)))
+                  (suspend))
+                (when (and *target* (< (current-time) end-time))
+                  (let ((vel (new 'stack-no-clear 'vector)))
+                    (vector-copy! vel (-> *target* control transv))
+                    (set! (-> vel y) 0.0)
+                    (send-event *target* 'launch (meters 30) (meters 30) #f vel)))))))
+        (('time-warp) ;; fast daytime trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (let ((old-ratio (-> *time-of-day* 0 time-ratio)))
+                (send-event (ppointer->process *time-of-day*) 'change 'ratio 300.0)
+                (suspend-for (seconds (-> *ap-info-jak3* trap-duration)))
+                (send-event (ppointer->process *time-of-day*) 'change 'ratio (if (= old-ratio 0.0) 1.0 old-ratio))))))
+        (('australia) ;; upside-down camera trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (set! *ap-upside-down?* #t)
+              (suspend-for (seconds (-> *ap-info-jak3* trap-duration)))
+              (set! *ap-upside-down?* #f))))
+        (('lag-spike) ;; input lag trap
+          (process-spawn-function process
+            (lambda :behavior process ()
+              (ap-input-lag-reset!)
+              (set! *ap-input-lag?* #t)
+              (suspend-for (seconds (-> *ap-info-jak3* trap-duration)))
+              (set! *ap-input-lag?* #f))))
         ))
         #f
         )
