@@ -34,7 +34,7 @@
 ;; ****************************************************************************
 ;; **** This number must match expected_memory_version in MemoryReader.py! ****
 ;; ****************************************************************************
-(set! (-> *ap-info-jak3* version) 9)
+(set! (-> *ap-info-jak3* version) 10)
 
 ;; <ap:preserve-this> autosave timer for preventing progress loss on life resets
 (define *ap-autosave-timer* (the time-frame 0))
@@ -259,6 +259,12 @@
     )
   (none)
   )
+
+(defun ap-mark-secret-hinted! ((id int))
+  "Remember that this secret's hint was shown."
+  (when (and (> id 0) (< id 34))
+    (logior! (-> *ap-info-jak3* secrets-hinted) (ash 1 (- id 1))))
+  (none))
 
 (defun ap-set-connection-status! ((status ap-connection-status))
   "Set the Archipelago connection status. Returns the status that was set."

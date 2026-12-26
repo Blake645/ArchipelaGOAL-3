@@ -86,6 +86,8 @@
     (orbs-spent                      uint32)
     (gems-spent                      uint32)
 
+    (secrets-hinted                  uint64)
+
     ;; End Marker
     (end-marker           uint8 4)))
 
