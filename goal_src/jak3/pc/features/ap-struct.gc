@@ -883,6 +883,7 @@
           (process-spawn-function process
             (lambda :behavior process ()
               (suspend-for (seconds 1))
+              (sound-play "explosion" :pitch -1.5)
               (activate! *camera-smush-control* 3000.0 50 (the int (seconds (-> *ap-info-jak3* trap-duration))) 1.0 1.0 (-> self clock))
               (dotimes (i (* 100 (the int (-> *ap-info-jak3* trap-duration))))
                 (set! (-> *standard-dynamics* gravity x) (* 3.0 (the float (update! *camera-smush-control*))))
@@ -1019,23 +1020,23 @@
           (process-spawn-function process
             (lambda :behavior process ()
               (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration))))))
+                (set! (-> *setting-control* user-default speed-mult) 3.0)
                 (while (< (current-time) end-time)
                   (when (and (ap-wcar-loaded?) *target* (focus-test? *target* pilot))
                     (ap-trap-nitro! #t))
                   (suspend))
+                (set! (-> *setting-control* user-default speed-mult) 1.0)
                 (if (ap-wcar-loaded?) (ap-trap-nitro! #f))))))
-        (('yeet) ;; launch trap
+        (('yeet) ;; rocket trap
           (process-spawn-function process
             (lambda :behavior process ()
-              (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak3* trap-duration))))))
-                (while (and (< (current-time) end-time)
-                            (or (movie?) (not *target*) (focus-test? *target* pilot)))
-                  (suspend))
-                (when (and *target* (< (current-time) end-time))
-                  (let ((vel (new 'stack-no-clear 'vector)))
-                    (vector-copy! vel (-> *target* control transv))
-                    (set! (-> vel y) 0.0)
-                    (send-event *target* 'launch (meters 30) (meters 30) #f vel)))))))
+              (let ((end-time (+ (current-time) (seconds 15))))
+                (while (< (current-time) end-time)
+                  (when (and *target* (not (focus-test? *target* dead pilot)))
+                    (if (!= (-> *target* state name) 'target-falling)
+                        (send-event *target* 'change-mode 'falling))
+                    (set! (-> *target* control transv y) (meters 10)))
+                  (suspend))))))
         (('time-warp) ;; fast daytime trap
           (process-spawn-function process
             (lambda :behavior process ()
