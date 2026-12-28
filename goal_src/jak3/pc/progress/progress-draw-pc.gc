@@ -16,6 +16,42 @@
 
 |#
 
+;; <ap:preserve-this> secrets menu with an extra header row for orbsanity (orbs found / received)
+(define *ap-secrets-sub-header*
+  (new 'static 'progress-box
+    :aspect4x3 (new 'static 'hud-box
+      :box (new 'static 'bounding-box2
+        :min (new 'static 'vector2 :data (new 'static 'array float 2 70.0 117.0))
+        :max (new 'static 'vector2 :data (new 'static 'array float 2 444.0 163.0)))
+      :color (new 'static 'vector4w :x #xc0 :y #xc0 :z 96 :w #x80))
+    :aspect16x9 (new 'static 'hud-box
+      :box (new 'static 'bounding-box2
+        :min (new 'static 'vector2 :data (new 'static 'array float 2 79.0 83.0))
+        :max (new 'static 'vector2 :data (new 'static 'array float 2 434.0 129.0)))
+      :color (new 'static 'vector4w :x #xc0 :y #xc0 :z 96 :w #x80))))
+
+(define *ap-secrets-sub-body-footer*
+  (new 'static 'progress-box
+    :aspect4x3 (new 'static 'hud-box
+      :box (new 'static 'bounding-box2
+        :min (new 'static 'vector2 :data (new 'static 'array float 2 70.0 163.0))
+        :max (new 'static 'vector2 :data (new 'static 'array float 2 444.0 304.0)))
+      :color (new 'static 'vector4w :x #x80 :y #x80 :z 64 :w #x80))
+    :aspect16x9 (new 'static 'hud-box
+      :box (new 'static 'bounding-box2
+        :min (new 'static 'vector2 :data (new 'static 'array float 2 79.0 129.0))
+        :max (new 'static 'vector2 :data (new 'static 'array float 2 434.0 337.0)))
+      :color (new 'static 'vector4w :x #x80 :y #x80 :z 64 :w #x80))))
+
+(defun ap-secrets-orb-row? ()
+  (and *ap-settings* (-> *ap-settings* orbsanity?)))
+
+(defun ap-secrets-header-box ()
+  (if (ap-secrets-orb-row?) *ap-secrets-sub-header* (-> *progress-work* sub-header)))
+
+(defun ap-secrets-body-box ()
+  (if (ap-secrets-orb-row?) *ap-secrets-sub-body-footer* (-> *progress-work* sub-body-footer)))
+
 (defun setup-scissor ((this hud-box) (buf dma-buffer))
   (dma-buffer-add-gs-set buf (scissor-1 (new 'static 'gs-scissor
                                            :scax0 (the int (-> this min x))
@@ -309,7 +345,7 @@
     (else
       (let ((s2-0 (get-texture hud-orb progress-minimap)))
         (when (and s2-0 (not (-> this available-title)))
-          (progress-method-33 arg0 (-> *progress-work* sub-header))
+          (progress-method-33 arg0 (ap-secrets-header-box))
           (let ((s3-0 (get-scissor-stack-top arg0)))
             (let* ((f0-5 0.64)
                    (f30-0 (* (the float (-> s2-0 w)) f0-5 (-> *video-params* relative-x-scale)))
@@ -347,8 +383,18 @@
             (set! (-> font-ctx origin x) (adjust-x-if-needed (- (-> s3-0 z) 10.0)))
           )
           ;; This code draws the line in the secrets menu indicating the number of orbs obtained so far out of the total 600 in-game.
-          (string-format "~D/600 ~S" (the int (-> *game-info* skill-total)) (lookup-text! *common-text* (text-id progress-secrets-orbs-collected) #f))
+          (if (ap-secrets-orb-row?)
+              (string-format "~D/600 Received" (the int (-> *game-info* skill-total)))
+              (string-format "~D/600 ~S" (the int (-> *game-info* skill-total)) (lookup-text! *common-text* (text-id progress-secrets-orbs-collected) #f)))
           (print-game-text *temp-string* font-ctx #f 44 (bucket-id hud-draw-hud-alpha))
+          ;; <ap:preserve-this> second header row: orbs collected in the world (drives orb bundle checks)
+          (when (ap-secrets-orb-row?)
+            (let ((box (get-scissor-stack-top arg0)))
+              (set-flags! font-ctx (font-flags kerning right large))
+              (set! (-> font-ctx origin x) (adjust-x-if-needed (- (-> box z) 10.0)))
+              (set! (-> font-ctx origin y) (+ (-> box y) 28.0 1.8))
+              (string-format "~D/600 Collected" (the int (-> *ap-info-jak3* orbs-found)))
+              (print-game-text *temp-string* font-ctx #f 44 (bucket-id hud-draw-hud-alpha))))
           (progress-method-34 arg0)
         )
       )
@@ -393,11 +439,11 @@
            0.65
            )
          (draw-header arg0 font-ctx sv-16 (text-id progress-secrets))
-         (draw-bg-box-outline arg0 (-> *progress-work* sub-header) (* 128.0 sv-16))
+         (draw-bg-box-outline arg0 (ap-secrets-header-box) (* 128.0 sv-16))
          (progress-method-34 arg0)
         )
         (else
-          (progress-method-33 arg0 (-> *progress-work* sub-body-footer))
+          (progress-method-33 arg0 (ap-secrets-body-box))
           (let* ((s3-3 (get-scissor-stack-top arg0))
                  (secret-menu-height (- (-> s3-3 w) (-> s3-3 y)))
                  (f30-1 (* 24.0 (-> *video-params* relative-x-scale) (-> font-ctx scale)))
@@ -569,7 +615,7 @@
             )
           (progress-method-34 arg0)
           (draw-header arg0 font-ctx sv-16 (text-id progress-secrets))
-          (draw-bg-box-outline arg0 (-> *progress-work* sub-header) (* 128.0 sv-16))
+          (draw-bg-box-outline arg0 (ap-secrets-header-box) (* 128.0 sv-16))
           (draw-bg-box-alpha-2 arg0 (-> *progress-work* footer) (* 64.0 sv-16))
           (draw-bg-box-outline arg0 (-> *progress-work* footer) (* 128.0 sv-16))
           ;; <ap:preserve-this> track how long the current secret has been hovered, for the AP hint.

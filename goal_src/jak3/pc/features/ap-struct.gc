@@ -1030,13 +1030,17 @@
         (('yeet) ;; rocket trap
           (process-spawn-function process
             (lambda :behavior process ()
-              (let ((end-time (+ (current-time) (seconds 15))))
+              (let ((start-y (if *target* (-> *target* control trans y) 0.0))
+                    (end-time (+ (current-time) (seconds 15))))
                 (while (< (current-time) end-time)
                   (when (and *target* (not (focus-test? *target* dead pilot)))
                     (if (!= (-> *target* state name) 'target-falling)
                         (send-event *target* 'change-mode 'falling))
                     (set! (-> *target* control transv y) (meters 10)))
-                  (suspend))))))
+                  (suspend))
+                (when *target*
+                  (set! (-> *target* control last-trans-any-surf y) (+ start-y (meters 40)))
+                  (set! (-> *target* control highest-jump-mark y) (+ start-y (meters 40))))))))
         (('time-warp) ;; fast daytime trap
           (process-spawn-function process
             (lambda :behavior process ()
