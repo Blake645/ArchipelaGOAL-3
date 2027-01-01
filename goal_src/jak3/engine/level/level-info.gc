@@ -18629,7 +18629,7 @@
                    :callback-list '()
                    :borrow (new 'static 'level-borrow-info
                      :alias #f
-                     :borrow-size (new 'static 'array uint16 5 #x285 #x8fc #x0 #x0 #x0)
+                     :borrow-size (new 'static 'array uint16 5 #x2d8 #x8fc #x0 #x0 #x0)
                      :borrow-info (new 'static 'array object 5 #f #f #f #f #f)
                      )
                    :bottom-height (meters -150)

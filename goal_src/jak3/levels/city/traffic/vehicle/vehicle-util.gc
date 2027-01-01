@@ -528,9 +528,11 @@
       (set! arg0 0.0)
       )
   (when (logtest? (vehicle-flag player-driving) (-> this v-flags))
-    (if (or (and (logtest? (game-secrets invulnerable) (-> *game-info* secrets)) (logtest? #x200000 (-> this info flags)))
-            *debug-player-vehicle-unkillable*
-            )
+    (if (and (or (and (logtest? (game-secrets invulnerable) (-> *game-info* secrets)) (logtest? #x200000 (-> this info flags)))
+                 *debug-player-vehicle-unkillable*
+                 )
+             (not (and (-> this deathlink-death?) (nonzero? (-> this deathlink-death?))))
+             )
         (set! arg0 0.0)
         )
     (if (logtest? (game-secrets vehicle-hit-points) (-> *game-info* secrets))

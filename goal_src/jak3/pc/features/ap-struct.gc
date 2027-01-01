@@ -812,7 +812,12 @@
         (damage 2.0)
         (vehicle-damage-factor 1.0)
         (vehicle-impulse-factor 1.0)
-        (mode (if (focus-test? *target* flut) 'death (or chosen-death 'death)))
+        (mode (cond
+                ((focus-test? *target* flut) 'death)
+                ((and (logtest? (game-secrets invulnerable) (-> *game-info* secrets))
+                      (or (= chosen-death 'smush) (= chosen-death 'explode)))
+                 'death)
+                (else (or chosen-death 'death))))
         (deathlink-death #t))))))
   #t)
 
