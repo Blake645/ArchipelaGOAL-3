@@ -9738,7 +9738,7 @@
             :task (game-task city-protect-hq)
             :name "city-protect-hq-resolution"
             :when-open #f
-            :flags (game-task-node-flag close-task act2)
+            :flags (game-task-node-flag close-task act2 exclusive)
             :parent-node (new 'static 'array game-task-node 4
               (game-task-node city-protect-hq-introduction)
               (game-task-node none)
@@ -10957,7 +10957,7 @@
               :resolution-scene-continue #f
               :final-node (game-task-node desert-jump-mission-resolution)
               :vehicle-type #x1b
-              :on-complete #f ;;'(talker-spawn "seem003") <ap:preserve-this> removed seem voiceline for testing purposes.
+              :on-complete #f
               :on-fail #f
               )
             :borrow '((desert-game alias desert copy desjump special))
