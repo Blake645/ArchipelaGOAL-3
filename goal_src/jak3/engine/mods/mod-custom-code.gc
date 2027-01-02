@@ -98,6 +98,8 @@
              (mode 'death))))
         #t))))
 
+(define *ap-orb-save-pending* (the-as time-frame 0)) ;; used to save game when collecting orbs.
+
 (when *display-sha*
   (set! *display-sha* #f))
 
@@ -821,6 +823,14 @@
              (-> *ap-settings* item-messages?)
              (not (process-by-name "ap-messenger" *active-pool*)))
     (set! *ap-messenger* (the (pointer ap-messenger) (ap-messenger-run))))
+
+  (when (and (nonzero? *ap-orb-save-pending*)
+             (< (seconds 3) (- (-> *display* real-clock frame-counter) *ap-orb-save-pending*))
+             *target*
+             (not (focus-test? *target* dead))
+             (not (movie?)))
+    (set! *ap-orb-save-pending* (the-as time-frame 0))
+    (ap-auto-save!))
   (none)
   )
 
@@ -841,6 +851,7 @@
         (set! bundle-id (+ bundle-id 1))
         )
       )
+    (set! *ap-orb-save-pending* (-> *display* real-clock frame-counter))
     )
   (none)
   )
